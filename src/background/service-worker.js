@@ -350,7 +350,7 @@ importScripts('../shared/constants.js', '../shared/md5.js', '../shared/audio-uti
     const wantSpeaker = asrConfig.speakerDiarization !== false;
     if (health) {
       const runningEngine = String(health.engine || 'whisper').toLowerCase();
-      if (runningEngine === wantEngine && (!wantSpeaker || health.speaker_diarization !== false)) {
+      if (runningEngine === wantEngine && (!wantSpeaker || health.speaker_diarization === true)) {
         return { ok: true, alreadyRunning: true, port: target.port, engine: runningEngine };
       }
     }
@@ -839,6 +839,14 @@ importScripts('../shared/constants.js', '../shared/md5.js', '../shared/audio-uti
       }
       if (changed) {
         await chrome.storage.local.set({ [STORAGE_KEY]: saved });
+      }
+      // 重载扩展升级时，若后台运行的是不含声纹能力的旧版服务进程，自动停止以便下次拉起新版
+      const curTarget = parseLocalhostTarget(saved.asr && saved.asr.apiUrl);
+      if (curTarget) {
+        const h = await probeLocalHealth(curTarget.host, curTarget.port);
+        if (h && h.speaker_diarization !== true) {
+          sendNativeMessageAsync({ action: 'stop_server' }).catch(() => {});
+        }
       }
     } catch (_) {}
   });

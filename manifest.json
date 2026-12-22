@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "B站实时悬浮字幕 Pro",
   "short_name": "BiliSub Pro",
-  "version": "1.12.0",
+  "version": "1.12.1",
   "description": "实时显示 B 站视频自带 CC/AI 字幕与直播间实时语音转字幕，支持画面内自由拖拽、双语对照、直播低延迟字幕与样式高度自定义。",
   "icons": {
     "16": "icons/icon16.png",
