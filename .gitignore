@@ -1,0 +1,22 @@
+# 模型权重与运行时缓存（体积较大，使用下载脚本按需获取）
+server/models/
+*.onnx
+*.bin
+*.pt
+*.pth
+*.part
+
+# Python 运行时与日志
+__pycache__/
+*.py[cod]
+*.log
+*.pid
+
+# 本机生成的 Native Messaging 路径配置（运行 install_native_host.bat 自动生成）
+server/com.bilisub.whisper_host.json
+
+# 系统与编辑器文件
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

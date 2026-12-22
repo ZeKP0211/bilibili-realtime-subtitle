@@ -1,0 +1,76 @@
+{
+  "manifest_version": 3,
+  "name": "B站实时悬浮字幕 Pro",
+  "short_name": "BiliSub Pro",
+  "version": "1.12.0",
+  "description": "实时显示 B 站视频自带 CC/AI 字幕与直播间实时语音转字幕，支持画面内自由拖拽、双语对照、直播低延迟字幕与样式高度自定义。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "B站实时悬浮字幕 Pro",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "permissions": [
+    "storage",
+    "tabs",
+    "activeTab",
+    "tabCapture",
+    "offscreen",
+    "nativeMessaging"
+  ],
+  "host_permissions": [
+    "https://*.bilibili.com/*",
+    "https://*.hdslb.com/*",
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "src/background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.bilibili.com/video/*",
+        "https://www.bilibili.com/bangumi/play/*",
+        "https://www.bilibili.com/list/*",
+        "https://www.bilibili.com/festival/*",
+        "https://live.bilibili.com/*"
+      ],
+      "js": [
+        "src/content/page-bridge.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.bilibili.com/video/*",
+        "https://www.bilibili.com/bangumi/play/*",
+        "https://www.bilibili.com/list/*",
+        "https://www.bilibili.com/festival/*",
+        "https://live.bilibili.com/*"
+      ],
+      "js": [
+        "src/shared/constants.js",
+        "src/shared/md5.js",
+        "src/shared/subtitle-engine.js",
+        "src/shared/context-booster.js",
+        "src/shared/audio-utils.js",
+        "src/content/audio-capturer.js",
+        "src/content/overlay-ui.js",
+        "src/content/content-main.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}
